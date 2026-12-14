@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catsvsdogs-deployment
+  labels:
+    app: catsvsdogs
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catsvsdogs
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: catsvsdogs
+    spec:
+      containers:
+        - name: catsvsdogs
+          image: dockersamples/examplevotingapp_vote:after
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: catsvsdogs-config
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: catsvsdogs-db-secret
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: catsvsdogs-db-secret
+                  key: DB_PASSWORD
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

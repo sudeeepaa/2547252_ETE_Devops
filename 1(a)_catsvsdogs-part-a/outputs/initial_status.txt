@@ -1,0 +1,13 @@
+NAME                                         READY   STATUS    RESTARTS   AGE
+pod/catsvsdogs-deployment-756fcff647-dc8rg   1/1     Running   0          5m18s
+pod/catsvsdogs-deployment-756fcff647-tnw27   1/1     Running   0          5m18s
+pod/redis-55945b58b-8xrrt                    1/1     Running   0          5m26s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/catsvsdogs-deployment   2/2     2            2           5m18s
+deployment.apps/redis                   1/1     1            1           5m26s
+
+NAME                         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/catsvsdogs-service   NodePort    10.101.70.147    <none>        80:30080/TCP   4m44s
+service/kubernetes           ClusterIP   10.96.0.1        <none>        443/TCP        11d
+service/redis                ClusterIP   10.100.167.128   <none>        6379/TCP       5m26s

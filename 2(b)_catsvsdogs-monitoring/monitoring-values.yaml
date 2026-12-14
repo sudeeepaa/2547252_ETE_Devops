@@ -1,0 +1,62 @@
+# Values for the kube-prometheus-stack Helm chart (Prometheus, Alertmanager, Grafana)
+
+prometheus:
+  prometheusSpec:
+    # Prometheus configuration
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    retention: 2d
+    # Pick up our own rules and monitors, not only ones labelled by Helm
+    ruleSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 400Mi
+
+# Alertmanager configuration: send every alert to the ops team webhook
+alertmanager:
+  config:
+    global:
+      resolve_timeout: 1m
+    route:
+      receiver: ops-team
+      group_by: ["alertname"]
+      group_wait: 10s
+      group_interval: 30s
+      repeat_interval: 5m
+    receivers:
+      - name: "null"
+      - name: ops-team
+        webhook_configs:
+          - url: http://alert-webhook.monitoring.svc.cluster.local:5001/
+            send_resolved: true
+grafana:
+  adminUser: admin
+  adminPassword: admin123
+  defaultDashboardsEnabled: false
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+
+# Exporters: kube-state-metrics (pod and deployment status) and cAdvisor through the kubelet (CPU, memory)
+kubeStateMetrics:
+  enabled: true
+kubelet:
+  enabled: true
+nodeExporter:
+  enabled: false
+
+# Switch off parts that do not exist or are not reachable in Minikube
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeProxy:
+  enabled: false
+defaultRules:
+  create: false

@@ -1,0 +1,10 @@
+deployment.apps/catsvsdogs-deployment scaled
+NAME                                     READY   STATUS              RESTARTS   AGE
+catsvsdogs-deployment-756fcff647-2tx4j   0/1     ContainerCreating   0          1s
+catsvsdogs-deployment-756fcff647-dc8rg   1/1     Running             0          5m45s
+catsvsdogs-deployment-756fcff647-j5nz6   0/1     ContainerCreating   0          1s
+catsvsdogs-deployment-756fcff647-tnw27   1/1     Running             0          5m45s
+redis-55945b58b-8xrrt                    1/1     Running             0          5m53s
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+catsvsdogs-deployment   2/4     4            2           5m45s
+redis                   1/1     1            1           5m53s

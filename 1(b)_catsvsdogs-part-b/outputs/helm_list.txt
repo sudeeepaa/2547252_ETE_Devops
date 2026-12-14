@@ -1,0 +1,2 @@
+NAME           	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART                 	APP VERSION
+catsvsdogs-helm	default  	1       	2026-12-14 08:49:46.7522888 +0530 IST	deployed	catsvsdogs-chart-0.1.0	1.0        

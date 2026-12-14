@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: catsvsdogs-init-job
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: init-task
+          image: busybox:1.36
+          command: ["sh", "-c", "echo 'Running one-time setup for Cats vs Dogs app'; sleep 5; echo 'Setup completed'"]
